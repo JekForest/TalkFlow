@@ -1,0 +1,34 @@
+{
+  "name": "TalkFlow",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "dev:web": "pnpm --filter @TalkFlow/web dev",
+    "dev:server": "pnpm --filter @TalkFlow/server dev",
+    "build": "pnpm -r run build",
+    "clean": "pnpm -r exec rm -rf node_modules dist",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint .",
+    "prepare": "husky"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "devDependencies": {
+    "@typescript-eslint/parser": "^8.50.1",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "husky": "^9.1.7",
+    "prettier": "^3.7.4",
+    "rollup": "^4.54.0",
+    "rollup-plugin-typescript2": "^0.36.0",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "globals": "^16.5.0"
+  }
+}

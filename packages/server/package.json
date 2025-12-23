@@ -1,0 +1,26 @@
+{
+  "name": "@TalkFlow/server",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@TalkFlow/shared": "workspace:*",
+    "@types/cors": "^2.8.19",
+    "@types/node": "^24.10.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^5.0.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/ws": "^8.5.12",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
