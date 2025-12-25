@@ -29,7 +29,7 @@ app.use('/chat', chatRouter);
 // 注册一个 POST 请求的路由，用于接收客户端提交的数据
 app.post('/screen-frame', (req, res) => {
   try {
-    const { image_base64, width, height } = req.body || {};
+    const { image_base64} = req.body || {};
     if (!image_base64 || typeof image_base64 !== 'string') {
       return res.status(400).json({ ok: false, error: 'invalid image' });
     }

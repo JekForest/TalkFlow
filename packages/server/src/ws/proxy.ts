@@ -111,7 +111,7 @@ const setupWsProxy = (server: Server) => {
           pingTimer = null;
         }
       });
-    } catch (err) {
+    } catch {
       try {
         client.close(1011, 'proxy init error');
       } catch {}

@@ -57,9 +57,9 @@ export default [
   {
     files: ['packages/server/**/*.ts'],
     languageOptions: {
-      globals: {
-        ...globals.node
-      },
+      globals: globals.node,
+      ecmaVersion: 'latest',     // 语法能力
+      sourceType: 'module',      // 模块系统
       parser: tseslint.parser,
       parserOptions: {
         tsconfigRootDir: path.join(__dirname, 'packages/server'),
@@ -70,7 +70,10 @@ export default [
       '@typescript-eslint': tseslint.plugin
     },
     rules: {
-      ...tseslint.configs.recommended[0].rules
-    }
+      ...tseslint.configs.recommended[0].rules,
+      'no-undef': 'off',
+      'no-empty': 'off',
+      'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }]
+    },
   }
 ]
