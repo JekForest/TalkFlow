@@ -28,3 +28,6 @@ dist-ssr
 
 problem.md
 write.md
+
+.env
+.env.*
