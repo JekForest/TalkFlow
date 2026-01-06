@@ -33,16 +33,17 @@ const setupWsProxy = (server: Server) => {
       let pingTimer: NodeJS.Timeout | null = null;
 
       upstream.on('open', () => {
+        // 每 20 秒执行一次，向服务器发送 ping 帧，保持连接活跃
         pingTimer = setInterval(() => {
           try {
-            // 每 20 秒执行一次，向服务器发送 ping 帧，保持连接活跃
             (upstream as any).ping?.();
           } catch {}
-
-          if (upstream.readyState === WebSocket.OPEN) {
-            client.send(JSON.stringify({ type: 'upstream.open' }));
-          }
         }, 20000);
+
+        // 连接成功后，通知客户端上游连接已建立
+        if (client.readyState === WebSocket.OPEN) {
+          client.send(JSON.stringify({ type: 'upstream.open' }));
+        }
       });
 
       // 转发上游消息到客户端

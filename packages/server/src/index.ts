@@ -9,7 +9,7 @@ import setupWsProxy from './ws/proxy.js';
 
 const app = express();
 
-const PORT = process.env.Port ? Number(process.env.PORT) : 3000;
+const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
 
 // 这个中间件会在所有响应中添加 CORS 头，允许跨域请求
 app.use(cors());
@@ -17,7 +17,7 @@ app.use(cors());
 app.use(express.json({ limit: '2mb' }));
 
 // 服务监控和部署健康检查
-app.get('health', (_req, res) => {
+app.get('/health', (_req, res) => {
   res.json({ ok: true, ts: Date.now() });
 });
 
@@ -47,7 +47,7 @@ app.use((err: any, _req: express.Request, res: express.Response, _next: express.
   res.status(500).json({ ok: false, error: 'Internal Server Error' });
 });
 
-const server = http.createServer(); // 将 Express 应用包装成原生 HTTP 服务器
+const server = http.createServer(app); // 将 Express 应用包装成原生 HTTP 服务器
 setupWsProxy(server);
 server.listen(PORT, () => {
   console.log(`TalkFlow is listening on http://localhost: ${PORT}`);
